@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARBYK — Luxury Construction & Interior Design | Qatar</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#C9A84C;--gold-light:#E8C97A;--navy:#1a2340;--navy-deep:#0d1525;--cream:#F8F4EC;--white:#ffffff;}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Montserrat',sans-serif;background:var(--navy-deep);color:var(--white);overflow-x:hidden;}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.2rem 4rem;display:flex;justify-content:space-between;align-items:center;background:rgba(13,21,37,0.93);backdrop-filter:blur(12px);border-bottom:1px solid rgba(201,168,76,0.15);}
+.nav-logo{display:flex;align-items:center;gap:14px;}
+.nav-logo-icon{width:46px;height:46px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;color:var(--navy-deep);}
+.nav-logo-text{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:var(--gold);letter-spacing:4px;}
+.nav-links{display:flex;gap:2.5rem;list-style:none;}
+.nav-links a{color:rgba(255,255,255,0.7);text-decoration:none;font-size:11px;font-weight:500;letter-spacing:2px;text-transform:uppercase;transition:color 0.3s;}
+.nav-links a:hover{color:var(--gold);}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;position:relative;padding:7rem 2rem 4rem;background:linear-gradient(160deg,#0d1525 0%,#1a2340 50%,#0d1525 100%);overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 40%,rgba(201,168,76,0.07) 0%,transparent 70%);}
+.hero-corner{position:absolute;top:120px;left:60px;width:80px;height:80px;border-top:1px solid rgba(201,168,76,0.4);border-left:1px solid rgba(201,168,76,0.4);}
+.hero-corner-r{position:absolute;bottom:60px;right:60px;width:80px;height:80px;border-bottom:1px solid rgba(201,168,76,0.4);border-right:1px solid rgba(201,168,76,0.4);}
+.hero-badge{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);border:1px solid rgba(201,168,76,0.4);padding:8px 24px;margin-bottom:2.5rem;animation:fadeUp 1s ease both;}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(3.5rem,8vw,7rem);font-weight:300;line-height:1.05;letter-spacing:2px;margin-bottom:1rem;animation:fadeUp 1s 0.2s ease both;}
+.hero h1 em{font-style:italic;color:var(--gold);}
+.hero-sub{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:2rem;animation:fadeUp 1s 0.3s ease both;}
+.hero-desc{max-width:520px;font-size:14px;line-height:1.9;color:rgba(255,255,255,0.6);margin-bottom:3rem;animation:fadeUp 1s 0.4s ease both;}
+.hero-cta{display:flex;gap:1.5rem;justify-content:center;animation:fadeUp 1s 0.5s ease both;flex-wrap:wrap;}
+.btn-gold{background:var(--gold);color:var(--navy-deep);padding:14px 36px;font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;text-decoration:none;transition:all 0.3s;display:inline-block;}
+.btn-gold:hover{background:var(--gold-light);transform:translateY(-2px);}
+.btn-outline{border:1px solid rgba(201,168,76,0.5);color:var(--gold);padding:14px 36px;font-size:11px;font-weight:500;letter-spacing:2px;text-transform:uppercase;text-decoration:none;transition:all 0.3s;display:inline-block;}
+.btn-outline:hover{border-color:var(--gold);background:rgba(201,168,76,0.08);}
+.hero-stats{display:flex;gap:4rem;margin-top:5rem;padding-top:3rem;border-top:1px solid rgba(255,255,255,0.08);animation:fadeUp 1s 0.6s ease both;flex-wrap:wrap;justify-content:center;}
+.stat-item{text-align:center;}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:300;color:var(--gold);line-height:1;display:block;}
+.stat-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-top:6px;display:block;}
+section{padding:7rem 4rem;}
+.section-label{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,4vw,3.5rem);font-weight:300;line-height:1.15;}
+.section-title em{font-style:italic;color:var(--gold);}
+.divider{width:60px;height:1px;background:var(--gold);margin:1.5rem 0 2rem;}
+#about{background:var(--navy);display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center;}
+.about-text p{font-size:14px;line-height:1.9;color:rgba(255,255,255,0.65);margin-bottom:1.2rem;}
+.about-img-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.about-img-grid img{width:100%;object-fit:cover;filter:brightness(0.82);transition:filter 0.4s;}
+.about-img-grid img:hover{filter:brightness(1);}
+.about-img-grid img:first-child{grid-column:span 2;height:220px;}
+.about-img-grid img:not(:first-child){height:160px;}
+#services{background:var(--navy-deep);text-align:center;}
+.services-intro{max-width:560px;margin:1.5rem auto 4rem;font-size:14px;color:rgba(255,255,255,0.5);line-height:1.8;}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.1);}
+.service-card{background:var(--navy-deep);padding:3rem 2.5rem;text-align:left;position:relative;transition:background 0.3s;}
+.service-card:hover{background:rgba(26,35,64,0.95);}
+.service-num{font-family:'Cormorant Garamond',serif;font-size:3.5rem;font-weight:300;color:rgba(201,168,76,0.12);position:absolute;top:1.5rem;right:2rem;line-height:1;}
+.service-icon{width:44px;height:44px;border:1px solid rgba(201,168,76,0.4);display:flex;align-items:center;justify-content:center;margin-bottom:1.5rem;color:var(--gold);font-size:18px;}
+.service-card h3{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:400;margin-bottom:1rem;}
+.service-card p{font-size:13px;line-height:1.8;color:rgba(255,255,255,0.5);}
+#portfolio{background:var(--navy);}
+.portfolio-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3rem;flex-wrap:wrap;gap:1rem;}
+.portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.p-item{position:relative;overflow:hidden;cursor:pointer;}
+.p-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.6s ease,filter 0.4s;filter:brightness(0.78);}
+.p-item:hover img{transform:scale(1.04);filter:brightness(0.95);}
+.p-item.tall{grid-row:span 2;}
+.p-item.wide{grid-column:span 2;}
+.p-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(13,21,37,0.88) 0%,transparent 60%);opacity:0;transition:opacity 0.4s;display:flex;align-items:flex-end;padding:1.5rem;}
+.p-item:hover .p-overlay{opacity:1;}
+.p-overlay h4{font-family:'Cormorant Garamond',serif;font-size:1.2rem;margin-bottom:4px;}
+.p-overlay span{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);}
+#process{background:var(--navy-deep);text-align:center;}
+.process-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:4rem;position:relative;}
+.process-steps::before{content:'';position:absolute;top:28px;left:12.5%;right:12.5%;height:1px;background:linear-gradient(to right,transparent,rgba(201,168,76,0.4),transparent);}
+.process-step{padding:0 2rem;text-align:center;}
+.p-num{width:56px;height:56px;border:1px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1.5rem;font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--gold);background:var(--navy-deep);position:relative;z-index:1;}
+.process-step h4{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:400;margin-bottom:0.75rem;}
+.process-step p{font-size:12px;line-height:1.8;color:rgba(255,255,255,0.45);}
+#why{background:var(--navy);display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center;}
+.why-features{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:2.5rem;}
+.why-feature{padding:1.5rem;border:1px solid rgba(201,168,76,0.12);transition:border-color 0.3s;}
+.why-feature:hover{border-color:rgba(201,168,76,0.4);}
+.why-feature span{color:var(--gold);font-size:18px;margin-bottom:0.75rem;display:block;}
+.why-feature h4{font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:0.5rem;}
+.why-feature p{font-size:12px;line-height:1.7;color:rgba(255,255,255,0.5);}
+.why-image{position:relative;}
+.why-image img{width:100%;object-fit:cover;filter:brightness(0.82);}
+.why-caption{position:absolute;bottom:0;left:0;right:0;background:rgba(13,21,37,0.88);padding:1.25rem 1.5rem;border-top:2px solid var(--gold);}
+.why-caption p{font-size:12px;color:rgba(255,255,255,0.6);line-height:1.6;}
+#contact{background:var(--navy-deep);text-align:center;}
+.contact-inner{max-width:700px;margin:0 auto;}
+.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin:3.5rem 0;}
+.contact-card{border:1px solid rgba(201,168,76,0.2);padding:2rem 1.5rem;transition:border-color 0.3s;}
+.contact-card:hover{border-color:var(--gold);}
+.contact-card span{color:var(--gold);font-size:22px;margin-bottom:1rem;display:block;}
+.contact-card h4{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:0.5rem;}
+.contact-card p{font-size:14px;color:var(--white);line-height:1.6;}
+.contact-card a{color:var(--gold);text-decoration:none;font-size:13px;}
+footer{background:var(--navy-deep);border-top:1px solid rgba(201,168,76,0.15);padding:3rem 4rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;}
+.footer-logo{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:600;color:var(--gold);letter-spacing:4px;}
+.footer-copy{font-size:11px;color:rgba(255,255,255,0.3);letter-spacing:1px;}
+.footer-tag{font-size:11px;color:rgba(255,255,255,0.3);letter-spacing:2px;text-transform:uppercase;font-style:italic;font-family:'Cormorant Garamond',serif;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+.fi{opacity:0;transform:translateY(30px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.fi.vis{opacity:1;transform:translateY(0);}
+@media(max-width:900px){
+  nav{padding:1rem 1.5rem;}
+  .nav-links{display:none;}
+  section{padding:4rem 1.5rem;}
+  #about,#why{grid-template-columns:1fr;gap:3rem;}
+  .services-grid{grid-template-columns:1fr;}
+  .portfolio-grid{grid-template-columns:1fr 1fr;}
+  .p-item.tall,.p-item.wide{grid-column:span 1;grid-row:span 1;}
+  .process-steps{grid-template-columns:1fr 1fr;}
+  .process-steps::before{display:none;}
+  .contact-grid{grid-template-columns:1fr;}
+  footer{flex-direction:column;text-align:center;padding:2rem;}
+  .why-features{grid-template-columns:1fr;}
+  .hero-stats{gap:2rem;}
+  .hero-corner,.hero-corner-r{display:none;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">
+    <div class="nav-logo-icon">AR</div>
+    <div class="nav-logo-text">ARBYK</div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero" id="home">
+  <div class="hero-corner"></div>
+  <div class="hero-corner-r"></div>
+  <div class="hero-badge">Doha, Qatar &nbsp;·&nbsp; Premium Luxury Construction</div>
+  <h1>Building <em>Luxury</em><br>from Vision<br>to Reality</h1>
+  <p class="hero-sub">Architecture &nbsp;·&nbsp; Construction &nbsp;·&nbsp; Interior Design</p>
+  <p class="hero-desc">ARBYK delivers complete luxury villa construction and interior design across Qatar — from the first concept sketch to the moment you step through your front door.</p>
+  <div class="hero-cta">
+    <a href="#portfolio" class="btn-gold">View Our Work</a>
+    <a href="#contact" class="btn-outline">Get In Touch</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item"><span class="stat-num">15+</span><span class="stat-label">Completed Projects</span></div>
+    <div class="stat-item"><span class="stat-num">100%</span><span class="stat-label">Client Satisfaction</span></div>
+    <div class="stat-item"><span class="stat-num">3D</span><span class="stat-label">Design Visualisation</span></div>
+    <div class="stat-item"><span class="stat-num">GCC</span><span class="stat-label">Regional Expertise</span></div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="about-text fi">
+    <div class="section-label">Who We Are</div>
+    <h2 class="section-title">A Legacy of <em>Craftsmanship</em><br>in Qatar</h2>
+    <div class="divider"></div>
+    <p>ARBYK is a premier construction and interior design company based in Doha, Qatar. We specialise in designing and building luxury residential villas that reflect the ambitions and lifestyle of our clients.</p>
+    <p>Our team combines architectural excellence, 3D visualisation technology, and skilled on-site construction teams — all under one roof. From concept development to handover, every detail is handled with precision and care.</p>
+    <p>Whether you are building a new family home or renovating an existing property, ARBYK brings world-class standards to every project across Qatar and the wider GCC region.</p>
+    <br>
+    <a href="#contact" class="btn-gold">Start Your Project</a>
+  </div>
+  <div class="about-img-grid fi">
+    <img src="C:\Users\user\Downloads\arbyk company\مجلس المرخية.jpeg" alt="Grand luxury villa entrance">
+    <img src="\Users\user\Downloads\arbyk company\مجلس المرخية2.jpeg" alt="Contemporary villa render">
+    <img src="\Users\user\Downloads\arbyk company\مجلس المرخية3.jpeg" alt="Luxury interior living room">
+    <img src="\Users\user\Downloads\arbyk company\مجلس المرخية4.jpeg" alt="Luxury interior living room">
+    <img src="\Users\user\Downloads\arbyk company\مجلس المرخية5.jpeg" alt="Luxury interior living room">
+  </div>
+</section>
+
+<section id="services">
+  <div class="section-label fi">What We Do</div>
+  <h2 class="section-title fi">Our <em>Services</em></h2>
+  <p class="services-intro fi">From architectural design and 3D visualisation through to full construction and luxury interior finishing — ARBYK handles every phase of your project.</p>
+  <div class="services-grid fi">
+    <div class="service-card">
+      <span class="service-num">01</span>
+      <div class="service-icon">◈</div>
+      <h3>Architectural Design</h3>
+      <p>Custom villa and residential architecture tailored to your lifestyle and plot. Contemporary, classical, and Gulf-inspired styles available.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-num">02</span>
+      <div class="service-icon">◈</div>
+      <h3>3D Visualisation</h3>
+      <p>Photorealistic 3D renders of your project before construction begins. See your home from every angle — exterior, interior, and landscaping.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-num">03</span>
+      <div class="service-icon">◈</div>
+      <h3>Villa Construction</h3>
+      <p>Full construction management with our skilled ARBYK workforce. We maintain strict quality standards from foundation to roof.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-num">04</span>
+      <div class="service-icon">◈</div>
+      <h3>Interior Design</h3>
+      <p>Luxurious interiors with curated furnishings, marble finishes, bespoke joinery, and elegant lighting. Grand halls, dining rooms, and private suites.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-num">05</span>
+      <div class="service-icon">◈</div>
+      <h3>Renovation & Fit-Out</h3>
+      <p>Transform existing properties with full renovation and high-end fit-out services. Upgrade your home to match contemporary luxury standards.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-num">06</span>
+      <div class="service-icon">◈</div>
+      <h3>Project Management</h3>
+      <p>End-to-end management ensuring on-time, on-budget delivery. Regular updates, transparent communication, and a dedicated project team.</p>
+    </div>
+  </div>
+</section>
+
+<section id="portfolio">
+  <div class="portfolio-header fi">
+    <div>
+      <div class="section-label">Our Work</div>
+      <h2 class="section-title">Selected <em>Projects</em></h2>
+    </div>
+    <p style="font-size:13px;color:rgba(255,255,255,0.4);max-width:300px;line-height:1.7;">Luxury villas, 3D concept renders, and completed construction across Qatar.</p>
+  </div>
+  <div class="portfolio-grid fi">
+    <div class="p-item tall">
+      <img src="C:<img src="\Users\user\Downloads\arbyk company\1.jpeg" alt="Villa befor">" alt="Vila Befor" style="min-height:450px;">
+      <div class="p-overlay"><div><h4>Grand Villa Entrance</h4><span>3D Render · Exterior</span></div></div>
+    </div>
+    <div class="p-item">
+      <img src="\Users\user\Downloads\arbyk company\2.jpeg" alt="Contemporary villa" style="height:270px;">
+      <div class="p-overlay"><div><h4>Contemporary Villa</h4><span>Render · Exterior</span></div></div>
+    </div>
+    <div class="p-item">
+      <img src="\Users\user\Downloads\arbyk company\3.jpeg" alt="Two-storey residence" style="height:270px;">
+      <div class="p-overlay"><div><h4>Two-Storey Residence</h4><span>Render · Exterior</span></div></div>
+    </div>
+    <div class="p-item wide">
+      <img src="\Users\user\Downloads\arbyk company\4.jpeg" alt="Grand reception hall" style="height:290px;">
+      <div class="p-overlay"><div><h4>Grand Reception Hall</h4><span>Interior Design</span></div></div>
+    </div>
+    <div class="p-item">
+      <img src="\Users\user\Downloads\arbyk company\5.jpeg" alt="Formal dining" style="height:290px;">
+      <div class="p-overlay"><div><h4>Formal Dining Room</h4><span>Interior Design</span></div></div>
+    </div>
+    <div class="p-item">
+      <img src="\Users\user\Downloads\arbyk company\6.jpeg" alt="Crystal dining suite" style="height:290px;">
+      <div class="p-overlay"><div><h4>Crystal Chandelier Suite</h4><span>Interior Design</span></div></div>
+    </div>
+    <div class="p-item">
+      <img src="\Users\user\Downloads\arbyk company\7.jpeg" alt="Minimalist villa" style="height:290px;">
+      <div class="p-overlay"><div><h4>Minimalist Garden Villa</h4><span>3D Render · Landscape</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="section-label fi">How We Work</div>
+  <h2 class="section-title fi">Our <em>Process</em></h2>
+  <p style="max-width:500px;margin:1rem auto 0;font-size:14px;color:rgba(255,255,255,0.45);line-height:1.8;" class="fi">A clear, structured journey from your first conversation to the keys in your hand.</p>
+  <div class="process-steps fi">
+    <div class="process-step">
+      <div class="p-num">01</div>
+      <h4>Consultation</h4>
+      <p>We listen to your vision, requirements, and budget. A dedicated project lead is assigned from day one.</p>
+    </div>
+    <div class="process-step">
+      <div class="p-num">02</div>
+      <h4>Design & 3D</h4>
+      <p>Our architects create your design and produce photorealistic 3D renders so you see exactly what you will get.</p>
+    </div>
+    <div class="process-step">
+      <div class="p-num">03</div>
+      <h4>Construction</h4>
+      <p>Our experienced teams build your project with quality materials, clear timelines, and regular updates.</p>
+    </div>
+    <div class="process-step">
+      <div class="p-num">04</div>
+      <h4>Handover</h4>
+      <p>Final inspection, interior finishing, and handover of a complete, move-in-ready luxury home.</p>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="fi">
+    <div class="section-label">Why Choose Us</div>
+    <h2 class="section-title">The ARBYK<br><em>Difference</em></h2>
+    <div class="divider"></div>
+    <p style="font-size:14px;color:rgba(255,255,255,0.55);line-height:1.9;max-width:480px;">We are not just contractors. We are craftsmen, designers, and project partners who take personal pride in every home we deliver in Qatar.</p>
+    <div class="why-features">
+      <div class="why-feature"><span>◆</span><h4>Full-Service</h4><p>Design, build, and interior — all under one roof. No handoffs, no gaps in quality.</p></div>
+      <div class="why-feature"><span>◆</span><h4>3D Previews</h4><p>See your home in full detail before a single brick is laid.</p></div>
+      <div class="why-feature"><span>◆</span><h4>Qatar Experts</h4><p>Deep knowledge of local codes, climate, and luxury market expectations.</p></div>
+      <div class="why-feature"><span>◆</span><h4>Dedicated Team</h4><p>Uniformed professionals committed to your project from start to finish.</p></div>
+    </div>
+  </div>
+  <div class="why-image fi">
+    <img src="WhatsApp_Image_2026-04-11_at_20_42_17__1_.jpeg" alt="ARBYK active construction site Qatar">
+    <div class="why-caption"><p>Active project site in Qatar — our team at work, delivering on our promise of quality and craftsmanship across every project.</p></div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-inner">
+    <div class="section-label fi">Get In Touch</div>
+    <h2 class="section-title fi">Start Your <em>Project</em><br>with ARBYK</h2>
+    <p style="font-size:14px;color:rgba(255,255,255,0.5);line-height:1.8;margin-top:1.5rem;" class="fi">Ready to build your dream home in Qatar? Our team is here to turn your vision into reality. Contact us today for a free initial consultation.</p>
+    <div class="contact-grid fi">
+      <div class="contact-card"><span>📍</span><h4>Location</h4><p>Doha, Qatar<br>GCC Region</p></div>
+      <div class="contact-card"><span>✉</span><h4>Email</h4><p><a href="mailto:info@arbyk.com">info@arbyk.com</a></p></div>
+      <div class="contact-card"><span>📱</span><h4>WhatsApp</h4><p><a href="https://wa.me/974" target="_blank">Message Us</a><br>Available 7 Days</p></div>
+    </div>
+    <a href="mailto:info@arbyk.com" class="btn-gold fi">Request a Consultation</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">ARBYK</div>
+  <div class="footer-tag">Crafting Luxury Spaces · Doha, Qatar</div>
+  <div class="footer-copy">© 2026 ARBYK. All rights reserved.</div>
+</footer>
+
+<script>
+const obs = new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis');});},{threshold:0.1});
+document.querySelectorAll('.fi').forEach(el=>obs.observe(el));
+document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{e.preventDefault();const t=document.querySelector(a.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth'});});});
+</script>
+</body>
+</html>
